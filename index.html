@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TISIGN.DES — Branding · Logo · Poster</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0A0A0B',
+            surface: '#121214',
+            surfaceHover: '#18181B',
+            borderSubtle: '#222226',
+            inkPrimary: '#F4F4F6',
+            inkMuted: '#8E8E93',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #0A0A0B;
+      color: #F4F4F6;
+    }
+
+    body {
+      background-color: #0A0A0B;
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0),
+        linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 32px 32px, 96px 96px, 96px 96px;
+      overflow-x: hidden;
+    }
+
+    /* Subtle noise film overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Cursor Follower (Desktop Only) */
+    #cursor-badge {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(0.7);
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #cursor-badge.active {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Card Animation & Hover Depth */
+    .project-card {
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.45s ease;
+    }
+
+    .project-card:hover {
+      border-color: rgba(244, 244, 246, 0.24);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.85);
+    }
+
+    .project-card .artwork-wrapper {
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-card:hover .artwork-wrapper {
+      transform: scale(1.035);
+    }
+
+    /* Filter Pill Active Indicator */
+    .filter-btn.active {
+      background-color: #F4F4F6;
+      color: #0A0A0B;
+      border-color: #F4F4F6;
+    }
+
+    /* Lightbox Surface Toggle */
+    .canvas-stage-dark {
+      background-color: #0E0E10;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    .canvas-stage-light {
+      background-color: #F4F4F5;
+      background-image: radial-gradient(rgba(0,0,0,0.07) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    /* Hide scrollbar cleanly in modal */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-white selection:text-black min-h-screen flex flex-col">
+
+  <!-- Film Grain Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- Custom Floating Cursor Pill (Desktop) -->
+  <div id="cursor-badge" class="hidden md:flex items-center gap-1.5 bg-[#F4F4F6] text-[#0A0A0B] font-mono text-[11px] font-semibold tracking-wider px-3.5 py-1.5 rounded-full shadow-2xl">
+    <span>İNCELE</span>
+    <span>↗</span>
+  </div>
+
+  <!-- Minimal Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#0A0A0B]/80 border-b border-white/[0.07]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand / Studio Handle -->
+      <a href="#" onclick="resetFilter(event)" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-8 h-8 rounded-lg bg-white text-black flex items-center justify-center font-display font-bold text-sm tracking-tighter transition-transform duration-300 group-hover:rotate-6">
+          TD
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white leading-none">TISIGN.DES</span>
+          <span class="font-mono text-[10px] text-[#8E8E93] tracking-widest uppercase mt-1 hidden sm:block">GÖRSEL ARŞİV</span>
+        </div>
+      </a>
+
+      <!-- Category Filter Pills (Desktop) -->
+      <nav aria-label="Kategori Filtresi" class="hidden md:flex items-center gap-1.5 bg-[#121214] p-1.5 rounded-full border border-white/[0.07]">
+        <button data-filter="Tümü" class="filter-btn active px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 border border-transparent text-[#8E8E93] hover:text-white">
+          Tümü
+        </button>
+        <button data-filter="Branding" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 border border-transparent text-[#8E8E93] hover:text-white">
+          Branding
+        </button>
+        <button data-filter="Logo" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 border border-transparent text-[#8E8E93] hover:text-white">
+          Logo
+        </button>
+        <button data-filter="Poster" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 border border-transparent text-[#8E8E93] hover:text-white">
+          Poster
+        </button>
+      </nav>
+
+      <!-- Action Button: Add Custom Project -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="openAddModal()" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-[#161619] hover:bg-white hover:text-black text-white border border-white/15 text-xs font-mono font-medium transition-all duration-200 active:scale-95">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>Proje Ekle</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Filter Bar -->
+    <div class="md:hidden px-4 pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button data-filter="Tümü" class="filter-btn active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#8E8E93]">
+        Tümü
+      </button>
+      <button data-filter="Branding" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#8E8E93]">
+        Branding
+      </button>
+      <button data-filter="Logo" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#8E8E93]">
+        Logo
+      </button>
+      <button data-filter="Poster" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#8E8E93]">
+        Poster
+      </button>
+    </div>
+  </header>
+
+  <!-- Compact Architectural Hero Header (100% Work Focused, Zero CV) -->
+  <section class="max-w-[1440px] w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-8 sm:pb-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/[0.08] pb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="font-mono text-[11px] text-[#8E8E93] tracking-wider uppercase">KİŞİSEL ÇALIŞMA ARŞİVİ</span>
+        </div>
+        <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[54px] tracking-tight text-white leading-[1.05]">
+          BRANDING <span class="text-[#8E8E93] font-normal">·</span> LOGO <span class="text-[#8E8E93] font-normal">·</span> POSTER
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-6 sm:gap-8">
+        <div class="text-left md:text-right">
+          <div class="font-mono text-[11px] uppercase tracking-widest text-[#8E8E93]">YÜKLENEN</div>
+          <div class="font-display font-bold text-2xl sm:text-3xl text-white mt-0.5">
+            <span id="project-count">00</span> <span class="text-sm font-mono font-normal text-[#8E8E93]">PROJE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Drag & Drop Overlay -->
+  <div id="global-drop-overlay" class="fixed inset-0 z-50 hidden bg-[#0A0A0B]/90 backdrop-blur-xl border-2 border-dashed border-white/40 m-4 rounded-3xl flex flex-col items-center justify-center pointer-events-none">
+    <div class="w-16 h-16 rounded-2xl bg-white text-black flex items-center justify-center mb-4 shadow-2xl">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+      </svg>
+    </div>
+    <p class="font-display font-bold text-2xl text-white">Görselleri Buraya Bırak</p>
+    <p class="font-mono text-xs text-[#8E8E93] mt-2">PNG, JPG, SVG veya WEBP dosyalarını doğrudan proje olarak ekleyebilirsin</p>
+  </div>
+
+  <!-- Main Interactive Visual Showcase Grid -->
+  <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-8 pb-24 flex-1 flex flex-col">
+    <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
+      <!-- User-uploaded cards injected dynamically -->
+    </div>
+
+    <!-- Sleek Inviting Empty State (Starts completely clean for user's own work) -->
+    <div id="empty-state" class="my-auto py-20 sm:py-28 px-6 text-center border border-dashed border-white/15 hover:border-white/30 bg-[#121214]/60 rounded-3xl transition-colors">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-white mb-5">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+      </div>
+      <h2 id="empty-title" class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
+        Portfolyon Henüz Boş
+      </h2>
+      <p id="empty-subtitle" class="text-sm text-[#8E8E93] max-w-md mx-auto mt-2.5 leading-relaxed">
+        Branding, logo veya poster çalışmalarını yüklemek için butona tıkla ya da görsellerini doğrudan ekranın herhangi bir yerine sürükleyip bırak.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <button onclick="openAddModal()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-mono font-semibold transition active:scale-95 shadow-lg">
+          <span>+ Proje Ekle</span>
+        </button>
+        <button onclick="triggerJsonImport()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#18181B] hover:bg-white/10 text-white border border-white/15 text-xs font-mono transition">
+          <span>Yedekten Yükle (.JSON)</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimalist Gallery Footer with JSON Backup / Export for Server Migration -->
+  <footer class="border-t border-white/[0.07] py-7 px-4 sm:px-8">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#8E8E93]">
+      <div class="flex items-center gap-3">
+        <span class="text-white font-semibold">tisign.des</span>
+        <span>—</span>
+        <span>Branding · Logo · Poster</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button onclick="exportProjectsJson()" class="hover:text-white transition underline underline-offset-4">
+          Dışa Aktar (JSON)
+        </button>
+        <span class="text-white/20">|</span>
+        <button onclick="triggerJsonImport()" class="hover:text-white transition underline underline-offset-4">
+          İçe Aktar (JSON)
+        </button>
+        <input id="json-import-input" type="file" accept=".json,application/json" class="hidden" onchange="handleJsonImport(event)" />
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN INTERACTIVE CASE STUDY LIGHTBOX MODAL                     -->
+  <!-- ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-[#0A0A0B]/95 backdrop-blur-2xl overflow-y-auto">
+    <div class="min-h-screen flex flex-col justify-between max-w-[1440px] mx-auto px-4 sm:px-8 py-5 sm:py-8">
+      
+      <!-- Lightbox Top Bar -->
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <span id="lb-index" class="font-mono text-xs text-[#8E8E93] bg-white/[0.05] px-2.5 py-1 rounded-md border border-white/10">01 / 01</span>
+          <span id="lb-category-badge" class="font-mono text-xs uppercase tracking-wider text-white bg-white/10 px-3 py-1 rounded-full">BRANDING</span>
+        </div>
+
+        <!-- Interactive Stage Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Backdrop Contrast Toggle (Test Artwork on Dark vs Light Surface) -->
+          <button id="toggle-surface-btn" onclick="toggleLightboxSurface()" title="Zemin Kontrastını Değiştir (Koyu / Açık)" class="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-[#161619] hover:bg-white/10 border border-white/15 text-xs font-mono text-white transition">
+            <span id="surface-dot" class="w-2.5 h-2.5 rounded-full bg-white border border-black/30"></span>
+            <span class="hidden sm:inline" id="surface-label">Açık Zemin Önizleme</span>
+          </button>
+
+          <!-- Zoom Toggle -->
+          <button id="toggle-zoom-btn" onclick="toggleLightboxZoom()" title="Yakınlaştır / Uzaklaştır" class="p-2 rounded-full bg-[#161619] hover:bg-white/10 border border-white/15 text-white transition">
+            <svg id="zoom-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15zM10.5 7.5v6m-3-3h6" />
+            </svg>
+          </button>
+
+          <!-- Edit Project Button -->
+          <button onclick="openEditCurrentProject()" title="Projeyi Düzenle" class="p-2 rounded-full bg-[#161619] hover:bg-white/10 border border-white/15 text-[#8E8E93] hover:text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+            </svg>
+          </button>
+
+          <!-- Delete Project Button -->
+          <button id="lb-delete-btn" onclick="deleteCurrentProject()" title="Bu Projeyi Sil" class="p-2 rounded-full bg-[#161619] hover:bg-red-500/20 hover:border-red-500/40 hover:text-red-400 border border-white/15 text-[#8E8E93] transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+
+          <!-- Close Button -->
+          <button onclick="closeLightbox()" aria-label="Kapat" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-mono font-semibold transition">
+            <span>KAPAT</span>
+            <span class="text-sm leading-none">✕</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lightbox Center Stage (Visual Showcase + Minimal Metadata) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-6 sm:py-8 items-center flex-1">
+        
+        <!-- High-Res Visual Presentation Stage + Multi-Slide Switcher -->
+        <div class="lg:col-span-8 flex flex-col gap-3">
+          <div id="lb-stage" onclick="toggleLightboxZoom()" class="canvas-stage-dark relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center cursor-zoom-in transition-colors duration-300 shadow-2xl">
+            <div id="lb-artwork-container" class="w-full h-full flex items-center justify-center transition-transform duration-500 ease-out p-4 sm:p-8">
+              <!-- High-res Uploaded Image injected here -->
+            </div>
+          </div>
+
+          <!-- Multi-image Thumbnail Strip (visible when project has 2+ images) -->
+          <div id="lb-thumbnails" class="hidden flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1">
+            <!-- Thumbnails injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Minimalist Design Specs (No CV fluff, pure design metadata) -->
+        <div class="lg:col-span-4 flex flex-col justify-between space-y-6 bg-[#121214] border border-white/[0.08] p-6 sm:p-8 rounded-2xl">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-[#8E8E93] mb-2">
+              <span id="lb-year">2026</span>
+              <span>tisign.des</span>
+            </div>
+            <h2 id="lb-title" class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
+              PROJE ADI
+            </h2>
+            <p id="lb-subtitle" class="text-sm text-[#8E8E93] mt-3 leading-relaxed">
+              <!-- Optional concept note -->
+            </p>
+          </div>
+
+          <!-- Interactive Color Palette Swatches (Click to Copy Hex) -->
+          <div id="lb-palette-section" class="pt-4 border-t border-white/[0.07]">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-[#8E8E93]">RENK PALETİ</span>
+              <span id="copy-feedback" class="font-mono text-[11px] text-emerald-400 opacity-0 transition-opacity">Kopyalandı ✓</span>
+            </div>
+            <div id="lb-palette" class="grid grid-cols-3 gap-2.5">
+              <!-- Swatches -->
+            </div>
+          </div>
+
+          <!-- Prev / Next Navigation -->
+          <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+            <button onclick="navigateLightbox(-1)" class="flex-1 py-2.5 px-4 rounded-xl bg-[#19191D] hover:bg-white hover:text-black border border-white/10 text-xs font-mono font-medium text-white transition flex items-center justify-center gap-2">
+              <span>←</span>
+              <span>Önceki</span>
+            </button>
+            <button onclick="navigateLightbox(1)" class="flex-1 py-2.5 px-4 rounded-xl bg-[#19191D] hover:bg-white hover:text-black border border-white/10 text-xs font-mono font-medium text-white transition flex items-center justify-center gap-2">
+              <span>Sonraki</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADD / EDIT PROJECT MODAL (Multi-Image + Auto Color Extraction)        -->
+  <!-- ===================================================================== -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#121214] border border-white/15 rounded-2xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative my-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <h3 id="modal-heading" class="font-display font-bold text-xl text-white">Yeni Çalışma Ekle</h3>
+          <p class="text-xs text-[#8E8E93] mt-0.5">Tek veya çoklu görsel (PNG, JPG, SVG, WEBP) yükleyebilirsin.</p>
+        </div>
+        <button onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-white flex items-center justify-center text-sm transition">✕</button>
+      </div>
+
+      <form id="add-project-form" onsubmit="handleProjectSubmit(event)" class="space-y-4 mt-5">
+        
+        <!-- Multi-Image File Upload Dropzone -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="font-mono text-[11px] uppercase tracking-wider text-[#8E8E93]">PROJE GÖRSELLERİ (1 VEYA DAHA FAZLA)</label>
+            <span id="image-count-badge" class="font-mono text-[11px] text-white hidden">0 görsel seçildi</span>
+          </div>
+          <label for="project-image-input" class="flex flex-col items-center justify-center w-full min-h-[144px] border-2 border-dashed border-white/15 hover:border-white/40 rounded-xl cursor-pointer bg-[#0A0A0B] transition overflow-hidden relative group p-3">
+            <div id="upload-placeholder" class="flex flex-col items-center justify-center text-center py-4">
+              <svg class="w-7 h-7 text-[#8E8E93] group-hover:text-white mb-2 transition" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+              </svg>
+              <span class="text-xs text-white font-medium">Görselleri seç veya buraya sürükle</span>
+              <span class="text-[11px] text-[#8E8E93] mt-0.5">PNG, JPG, SVG, WEBP desteklenir</span>
+            </div>
+            <div id="upload-preview-grid" class="hidden w-full grid grid-cols-3 gap-2"></div>
+            <input id="project-image-input" type="file" accept="image/*" multiple class="hidden" onchange="handleImageFileSelect(event)" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-[#8E8E93] mb-1.5">PROJE ADI</label>
+            <input id="input-title" type="text" required placeholder="Örn: VECTA GRID" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0B] border border-white/15 text-sm text-white placeholder-[#52525B] focus:outline-none focus:border-white" />
+          </div>
+
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-[#8E8E93] mb-1.5">KATEGORİ</label>
+            <select id="input-category" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0B] border border-white/15 text-sm text-white focus:outline-none focus:border-white">
+              <option value="Branding">Branding</option>
+              <option value="Logo">Logo</option>
+              <option value="Poster">Poster</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-[#8E8E93] mb-1.5">YIL</label>
+            <input id="input-year" type="text" value="2026" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0B] border border-white/15 text-sm text-white focus:outline-none focus:border-white" />
+          </div>
+
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-[#8E8E93] mb-1.5">KART BOYUTU</label>
+            <select id="input-span" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0B] border border-white/15 text-sm text-white focus:outline-none focus:border-white">
+              <option value="half">Eşit Kart (2'li Sıra)</option>
+              <option value="wide">Geniş Vitrin Kartı (7 Kolon)</option>
+              <option value="standard">Standart Kart (5 Kolon)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[11px] uppercase tracking-wider text-[#8E8E93] mb-1.5">KISA KONSEPT NOTU (İSTEĞE BAĞLI)</label>
+          <input id="input-subtitle" type="text" placeholder="Örn: Negatif alan geometrisine dayalı monokrom kimlik." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0B] border border-white/15 text-sm text-white placeholder-[#52525B] focus:outline-none focus:border-white" />
+        </div>
+
+        <!-- 3 Color Pickers + Hex Inputs (Auto-extracted from image or manual) -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="font-mono text-[11px] uppercase tracking-wider text-[#8E8E93]">RENK PALETİ (OTOMATİK / MANUEL)</label>
+            <button type="button" onclick="reExtractPaletteFromFirstImage()" class="font-mono text-[10px] text-[#8E8E93] hover:text-white underline underline-offset-2">
+              Görselden Yenile
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="flex items-center gap-1.5 bg-[#0A0A0B] border border-white/15 rounded-xl p-1.5">
+              <input id="input-color-1" type="color" value="#0D0D0D" oninput="syncHexInput(1)" class="w-7 h-7 rounded-md bg-transparent border-0 cursor-pointer shrink-0" />
+              <input id="input-hex-1" type="text" value="#0D0D0D" maxlength="7" oninput="syncColorPicker(1)" class="w-full bg-transparent font-mono text-xs text-white uppercase focus:outline-none" />
+            </div>
+            <div class="flex items-center gap-1.5 bg-[#0A0A0B] border border-white/15 rounded-xl p-1.5">
+              <input id="input-color-2" type="color" value="#F4F4F6" oninput="syncHexInput(2)" class="w-7 h-7 rounded-md bg-transparent border-0 cursor-pointer shrink-0" />
+              <input id="input-hex-2" type="text" value="#F4F4F6" maxlength="7" oninput="syncColorPicker(2)" class="w-full bg-transparent font-mono text-xs text-white uppercase focus:outline-none" />
+            </div>
+            <div class="flex items-center gap-1.5 bg-[#0A0A0B] border border-white/15 rounded-xl p-1.5">
+              <input id="input-color-3" type="color" value="#52525B" oninput="syncHexInput(3)" class="w-7 h-7 rounded-md bg-transparent border-0 cursor-pointer shrink-0" />
+              <input id="input-hex-3" type="text" value="#52525B" maxlength="7" oninput="syncColorPicker(3)" class="w-full bg-transparent font-mono text-xs text-white uppercase focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-3 border-t border-white/10">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2.5 rounded-full text-xs font-mono text-[#8E8E93] hover:text-white transition">
+            İptal
+          </button>
+          <button id="submit-project-btn" type="submit" class="px-6 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-mono font-semibold transition">
+            Portfolyoya Ekle
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Message Box (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-[#18181B] border border-white/15 text-white px-4 py-3 rounded-xl shadow-2xl font-mono text-xs flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">İşlem tamamlandı.</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC (ZERO DUMMY DATA, PERSISTENT USER STORAGE)          -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'tisign_des_user_projects_v2';
+    let projects = [];
+    let currentFilter = 'Tümü';
+    let currentLightboxIndex = 0;
+    let currentSlideIndex = 0;
+    let isLightSurface = false;
+    let isZoomed = false;
+    let uploadedImagesList = [];
+    let editingProjectId = null;
+
+    // Initialize Portfolio State (Starts completely empty unless user has saved projects)
+    function init() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            projects = parsed;
+          }
+        }
+      } catch (e) {
+        projects = [];
+      }
+
+      setupFilterListeners();
+      setupCursorFollower();
+      setupKeyboardNavigation();
+      setupGlobalDragAndDrop();
+      renderGrid();
+    }
+
+    function saveProjects() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+      } catch (err) {
+        showToast('Depolama sınırı doldu. Daha optimize görseller kullanmayı dene.');
+      }
+    }
+
+    // Global Drag-and-Drop Anywhere on Page
+    function setupGlobalDragAndDrop() {
+      const overlay = document.getElementById('global-drop-overlay');
+      let dragCounter = 0;
+
+      window.addEventListener('dragenter', (e) => {
+        e.preventDefault();
+        if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
+          dragCounter++;
+          overlay.classList.remove('hidden');
+        }
+      });
+
+      window.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        dragCounter--;
+        if (dragCounter <= 0) {
+          dragCounter = 0;
+          overlay.classList.add('hidden');
+        }
+      });
+
+      window.addEventListener('dragover', (e) => {
+        e.preventDefault();
+      });
+
+      window.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dragCounter = 0;
+        overlay.classList.add('hidden');
+
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          const imageFiles = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+          if (imageFiles.length > 0) {
+            openAddModal();
+            processSelectedFiles(imageFiles);
+          } else {
+            showToast('Lütfen geçerli bir görsel dosyası (PNG, JPG, SVG, WEBP) bırakın.');
+          }
+        }
+      });
+    }
+
+    // Filter Logic
+    function setupFilterListeners() {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter');
+          updateActiveFilterUI();
+          renderGrid();
+        });
+      });
+    }
+
+    function resetFilter(e) {
+      if (e) e.preventDefault();
+      currentFilter = 'Tümü';
+      updateActiveFilterUI();
+      renderGrid();
+    }
+
+    function updateActiveFilterUI() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === currentFilter) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    function getFilteredProjects() {
+      if (currentFilter === 'Tümü') return projects;
+      return projects.filter(p => p.category === currentFilter);
+    }
+
+    // Render Showcase Grid or Sleek Empty State
+    function renderGrid() {
+      const grid = document.getElementById('portfolio-grid');
+      const emptyState = document.getElementById('empty-state');
+      const emptyTitle = document.getElementById('empty-title');
+      const emptySubtitle = document.getElementById('empty-subtitle');
+      const countEl = document.getElementById('project-count');
+      const filtered = getFilteredProjects();
+
+      countEl.textContent = String(filtered.length).padStart(2, '0');
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        if (projects.length > 0 && currentFilter !== 'Tümü') {
+          emptyTitle.textContent = `${currentFilter} Kategorisinde Çalışma Yok`;
+          emptySubtitle.textContent = `Bu kategoriye yeni bir çalışma ekleyebilir veya "Tümü" sekmesine dönebilirsin.`;
+        } else {
+          emptyTitle.textContent = 'Portfolyon Henüz Boş';
+          emptySubtitle.textContent = 'Branding, logo veya poster çalışmalarını yüklemek için butona tıkla ya da görsellerini doğrudan ekranın herhangi bir yerine sürükleyip bırak.';
+        }
+        return;
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      filtered.forEach((project, idx) => {
+        let colSpanClass = 'md:col-span-6';
+        if (project.span === 'wide') colSpanClass = 'md:col-span-7';
+        if (project.span === 'standard') colSpanClass = 'md:col-span-5';
+
+        const images = Array.isArray(project.images) && project.images.length > 0
+          ? project.images
+          : (project.customImage ? [project.customImage] : []);
+        const coverSrc = images[0] || '';
+
+        const card = document.createElement('article');
+        card.className = `project-card animate-card group relative bg-[#121214] border border-white/[0.08] rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between ${colSpanClass}`;
+        card.style.animationDelay = `${idx * 45}ms`;
+        card.onclick = () => openLightbox(project.id);
+
+        card.addEventListener('mouseenter', () => toggleCursorBadge(true));
+        card.addEventListener('mouseleave', () => toggleCursorBadge(false));
+
+        card.innerHTML = `
+          <!-- Artwork Stage -->
+          <div class="relative w-full aspect-[16/11] bg-[#0D0D0F] overflow-hidden border-b border-white/[0.06]">
+            <div class="artwork-wrapper w-full h-full">
+              <img src="${coverSrc}" alt="${project.title}" class="w-full h-full object-cover" />
+            </div>
+            <!-- Top Floating Category Pill & Multi-image Badge -->
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-[#0A0A0B]/80 backdrop-blur-md border border-white/15 font-mono text-[11px] font-medium text-white">
+                ${project.category}
+              </span>
+              ${images.length > 1 ? `
+                <span class="px-2.5 py-1 rounded-full bg-[#0A0A0B]/80 backdrop-blur-md border border-white/15 font-mono text-[10px] text-white">
+                  1 / ${images.length} GÖRSEL
+                </span>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Minimal Card Footer Metadata -->
+          <div class="p-5 sm:p-6 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <h2 class="font-display font-bold text-lg sm:text-xl text-white tracking-tight truncate">
+                ${project.title}
+              </h2>
+              ${project.subtitle ? `
+                <p class="text-xs text-[#8E8E93] mt-1 line-clamp-1">
+                  ${project.subtitle}
+                </p>
+              ` : ''}
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <!-- Mini Palette Dots -->
+              <div class="hidden sm:flex items-center -space-x-1.5">
+                ${(project.palette || []).map(hex => `
+                  <span class="w-3.5 h-3.5 rounded-full border border-black/60 shadow-sm" style="background-color: ${hex};"></span>
+                `).join('')}
+              </div>
+              <span class="font-mono text-xs text-[#8E8E93] group-hover:text-white transition">
+                ${project.year}
+              </span>
+              <span class="w-8 h-8 rounded-full bg-white/[0.04] group-hover:bg-white group-hover:text-black border border-white/10 flex items-center justify-center text-xs transition-colors duration-200">
+                ↗
+              </span>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Custom Floating Cursor Follower
+    function setupCursorFollower() {
+      const badge = document.getElementById('cursor-badge');
+      window.addEventListener('mousemove', (e) => {
+        badge.style.left = `${e.clientX}px`;
+        badge.style.top = `${e.clientY}px`;
+      });
+    }
+
+    function toggleCursorBadge(show) {
+      const badge = document.getElementById('cursor-badge');
+      if (show) {
+        badge.classList.add('active');
+      } else {
+        badge.classList.remove('active');
+      }
+    }
+
+    // =====================================================================
+    // LIGHTBOX VIEWER LOGIC (Multi-Image, Dark/Light Stage, Edit & Delete)
+    // =====================================================================
+    function openLightbox(projectId) {
+      toggleCursorBadge(false);
+      const filtered = getFilteredProjects();
+      const index = filtered.findIndex(p => p.id === projectId);
+      if (index === -1) return;
+
+      currentLightboxIndex = index;
+      currentSlideIndex = 0;
+      isZoomed = false;
+      updateLightboxContent();
+
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      isZoomed = false;
+      applyZoomState();
+    }
+
+    function navigateLightbox(step) {
+      const filtered = getFilteredProjects();
+      if (filtered.length === 0) return;
+      currentLightboxIndex = (currentLightboxIndex + step + filtered.length) % filtered.length;
+      currentSlideIndex = 0;
+      isZoomed = false;
+      applyZoomState();
+      updateLightboxContent();
+    }
+
+    function selectLightboxSlide(slideIdx) {
+      currentSlideIndex = slideIdx;
+      isZoomed = false;
+      applyZoomState();
+      updateLightboxContent();
+    }
+
+    function updateLightboxContent() {
+      const filtered = getFilteredProjects();
+      const project = filtered[currentLightboxIndex];
+      if (!project) return;
+
+      const images = Array.isArray(project.images) && project.images.length > 0
+        ? project.images
+        : (project.customImage ? [project.customImage] : []);
+      const activeSrc = images[currentSlideIndex] || images[0] || '';
+
+      document.getElementById('lb-index').textContent = 
+        `${String(currentLightboxIndex + 1).padStart(2, '0')} / ${String(filtered.length).padStart(2, '0')}`;
+      document.getElementById('lb-category-badge').textContent = project.category;
+      document.getElementById('lb-year').textContent = project.year;
+      document.getElementById('lb-title').textContent = project.title;
+
+      const subtitleEl = document.getElementById('lb-subtitle');
+      if (project.subtitle) {
+        subtitleEl.textContent = project.subtitle;
+        subtitleEl.classList.remove('hidden');
+      } else {
+        subtitleEl.classList.add('hidden');
+      }
+
+      // Render Active Artwork
+      const artworkContainer = document.getElementById('lb-artwork-container');
+      artworkContainer.innerHTML = `<img src="${activeSrc}" alt="${project.title}" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl" />`;
+
+      // Render Multi-Image Thumbnails if 2+ images exist
+      const thumbStrip = document.getElementById('lb-thumbnails');
+      if (images.length > 1) {
+        thumbStrip.classList.remove('hidden');
+        thumbStrip.innerHTML = images.map((src, i) => `
+          <button onclick="selectLightboxSlide(${i})" class="shrink-0 w-20 h-14 rounded-lg overflow-hidden border-2 transition ${i === currentSlideIndex ? 'border-white scale-105' : 'border-white/15 opacity-60 hover:opacity-100'}">
+            <img src="${src}" alt="Görsel ${i + 1}" class="w-full h-full object-cover" />
+          </button>
+        `).join('');
+      } else {
+        thumbStrip.classList.add('hidden');
+        thumbStrip.innerHTML = '';
+      }
+
+      // Render Clickable Color Swatches
+      const paletteContainer = document.getElementById('lb-palette');
+      paletteContainer.innerHTML = (project.palette || []).map(hex => `
+        <button onclick="copyHexColor('${hex}')" class="group flex flex-col items-start p-2 rounded-xl bg-[#19191D] hover:bg-white/10 border border-white/10 transition text-left">
+          <span class="w-full h-7 rounded-lg border border-white/15 mb-2" style="background-color: ${hex};"></span>
+          <span class="font-mono text-[11px] text-[#A1A1AA] group-hover:text-white uppercase">${hex}</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleLightboxSurface() {
+      isLightSurface = !isLightSurface;
+      const stage = document.getElementById('lb-stage');
+      const label = document.getElementById('surface-label');
+      const dot = document.getElementById('surface-dot');
+
+      if (isLightSurface) {
+        stage.classList.remove('canvas-stage-dark');
+        stage.classList.add('canvas-stage-light');
+        label.textContent = 'Koyu Zemin Önizleme';
+        dot.classList.remove('bg-white');
+        dot.classList.add('bg-black');
+      } else {
+        stage.classList.remove('canvas-stage-light');
+        stage.classList.add('canvas-stage-dark');
+        label.textContent = 'Açık Zemin Önizleme';
+        dot.classList.remove('bg-black');
+        dot.classList.add('bg-white');
+      }
+    }
+
+    function toggleLightboxZoom() {
+      isZoomed = !isZoomed;
+      applyZoomState();
+    }
+
+    function applyZoomState() {
+      const container = document.getElementById('lb-artwork-container');
+      const stage = document.getElementById('lb-stage');
+      if (isZoomed) {
+        container.style.transform = 'scale(1.4)';
+        stage.classList.remove('cursor-zoom-in');
+        stage.classList.add('cursor-zoom-out');
+      } else {
+        container.style.transform = 'scale(1)';
+        stage.classList.remove('cursor-zoom-out');
+        stage.classList.add('cursor-zoom-in');
+      }
+    }
+
+    function copyHexColor(hex) {
+      const tempInput = document.createElement('input');
+      tempInput.value = hex;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const feedback = document.getElementById('copy-feedback');
+      feedback.textContent = `${hex} Kopyalandı ✓`;
+      feedback.classList.remove('opacity-0');
+      setTimeout(() => feedback.classList.add('opacity-0'), 1800);
+    }
+
+    function deleteCurrentProject() {
+      const filtered = getFilteredProjects();
+      const target = filtered[currentLightboxIndex];
+      if (!target) return;
+
+      projects = projects.filter(p => p.id !== target.id);
+      saveProjects();
+      closeLightbox();
+      renderGrid();
+      showToast(`"${target.title}" silindi.`);
+    }
+
+    function openEditCurrentProject() {
+      const filtered = getFilteredProjects();
+      const target = filtered[currentLightboxIndex];
+      if (!target) return;
+
+      closeLightbox();
+      editingProjectId = target.id;
+      uploadedImagesList = Array.isArray(target.images) ? [...target.images] : [target.customImage];
+
+      document.getElementById('modal-heading').textContent = 'Çalışmayı Düzenle';
+      document.getElementById('submit-project-btn').textContent = 'Değişiklikleri Kaydet';
+      document.getElementById('input-title').value = target.title;
+      document.getElementById('input-category').value = target.category;
+      document.getElementById('input-year').value = target.year;
+      document.getElementById('input-span').value = target.span || 'half';
+      document.getElementById('input-subtitle').value = target.subtitle || '';
+
+      const pal = target.palette || ['#0D0D0D', '#F4F4F6', '#52525B'];
+      setPaletteInputs(pal[0] || '#0D0D0D', pal[1] || '#F4F4F6', pal[2] || '#52525B');
+      renderUploadPreviews();
+
+      document.getElementById('add-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function setupKeyboardNavigation() {
+      window.addEventListener('keydown', (e) => {
+        const lightboxOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+        const addModalOpen = !document.getElementById('add-modal').classList.contains('hidden');
+
+        if (e.key === 'Escape') {
+          if (lightboxOpen) closeLightbox();
+          if (addModalOpen) closeAddModal();
+        }
+        if (lightboxOpen) {
+          if (e.key === 'ArrowRight') navigateLightbox(1);
+          if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        }
+      });
+    }
+
+    // =====================================================================
+    // ADD / EDIT MODAL + AUTO COLOR EXTRACTION + JSON BACKUP
+    // =====================================================================
+    function openAddModal() {
+      editingProjectId = null;
+      uploadedImagesList = [];
+      document.getElementById('modal-heading').textContent = 'Yeni Çalışma Ekle';
+      document.getElementById('submit-project-btn').textContent = 'Portfolyoya Ekle';
+      document.getElementById('add-project-form').reset();
+      document.getElementById('input-year').value = new Date().getFullYear();
+      setPaletteInputs('#0D0D0D', '#F4F4F6', '#52525B');
+      renderUploadPreviews();
+      document.getElementById('add-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAddModal() {
+      document.getElementById('add-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      editingProjectId = null;
+    }
+
+    function handleImageFileSelect(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+      processSelectedFiles(files);
+    }
+
+    function processSelectedFiles(files) {
+      const readers = files.map(file => new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.readAsDataURL(file);
+      }));
+
+      // Auto-fill title from first file name if empty
+      const titleInput = document.getElementById('input-title');
+      if (!titleInput.value.trim() && files[0]) {
+        const cleanName = files[0].name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').toUpperCase();
+        titleInput.value = cleanName;
+      }
+
+      Promise.all(readers).then(results => {
+        uploadedImagesList = [...uploadedImagesList, ...results];
+        renderUploadPreviews();
+        if (uploadedImagesList.length > 0) {
+          extractColorsFromImage(uploadedImagesList[0]);
+        }
+      });
+    }
+
+    function renderUploadPreviews() {
+      const grid = document.getElementById('upload-preview-grid');
+      const placeholder = document.getElementById('upload-placeholder');
+      const badge = document.getElementById('image-count-badge');
+
+      if (uploadedImagesList.length === 0) {
+        grid.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        badge.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      placeholder.classList.add('hidden');
+      grid.classList.remove('hidden');
+      badge.classList.remove('hidden');
+      badge.textContent = `${uploadedImagesList.length} görsel seçildi`;
+
+      grid.innerHTML = uploadedImagesList.map((src, idx) => `
+        <div class="relative aspect-square rounded-lg overflow-hidden bg-[#161619] border border-white/15 group/item">
+          <img src="${src}" alt="Önizleme ${idx + 1}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removeUploadedPreview(event, ${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 text-white text-[10px] flex items-center justify-center hover:bg-red-500 transition">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function removeUploadedPreview(event, idx) {
+      event.preventDefault();
+      event.stopPropagation();
+      uploadedImagesList.splice(idx, 1);
+      renderUploadPreviews();
+    }
+
+    // Extract 3 dominant/distinct HEX colors from uploaded image via offscreen canvas
+    function extractColorsFromImage(dataUrl) {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = 40;
+          canvas.height = 40;
+          ctx.drawImage(img, 0, 0, 40, 40);
+          const data = ctx.getImageData(0, 0, 40, 40).data;
+
+          const colorCounts = {};
+          for (let i = 0; i < data.length; i += 16) {
+            const a = data[i + 3];
+            if (a < 128) continue;
+            // Quantize slightly to group similar shades
+            const r = Math.round(data[i] / 24) * 24;
+            const g = Math.round(data[i + 1] / 24) * 24;
+            const b = Math.round(data[i + 2] / 24) * 24;
+            const hex = rgbToHex(Math.min(255, r), Math.min(255, g), Math.min(255, b));
+            colorCounts[hex] = (colorCounts[hex] || 0) + 1;
+          }
+
+          const sorted = Object.entries(colorCounts)
+            .sort((a, b) => b[1] - a[1])
+            .map(entry => entry[0]);
+
+          if (sorted.length >= 3) {
+            setPaletteInputs(sorted[0], sorted[1], sorted[2]);
+          } else if (sorted.length === 2) {
+            setPaletteInputs(sorted[0], sorted[1], '#8E8E93');
+          } else if (sorted.length === 1) {
+            setPaletteInputs(sorted[0], '#F4F4F6', '#18181B');
+          }
+        } catch (e) {
+          // Fallback silently if SVG/canvas read fails
+        }
+      };
+      img.src = dataUrl;
+    }
+
+    function reExtractPaletteFromFirstImage() {
+      if (uploadedImagesList.length > 0) {
+        extractColorsFromImage(uploadedImagesList[0]);
+        showToast('Renk paleti görselden güncellendi.');
+      } else {
+        showToast('Önce bir görsel seçmelisin.');
+      }
+    }
+
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function setPaletteInputs(c1, c2, c3) {
+      [c1, c2, c3].forEach((val, idx) => {
+        const n = idx + 1;
+        document.getElementById(`input-color-${n}`).value = val;
+        document.getElementById(`input-hex-${n}`).value = val.toUpperCase();
+      });
+    }
+
+    function syncHexInput(n) {
+      const pickerVal = document.getElementById(`input-color-${n}`).value.toUpperCase();
+      document.getElementById(`input-hex-${n}`).value = pickerVal;
+    }
+
+    function syncColorPicker(n) {
+      let hexVal = document.getElementById(`input-hex-${n}`).value.trim();
+      if (!hexVal.startsWith('#')) hexVal = '#' + hexVal;
+      if (/^#[0-9A-Fa-f]{6}$/.test(hexVal)) {
+        document.getElementById(`input-color-${n}`).value = hexVal;
+      }
+    }
+
+    function handleProjectSubmit(event) {
+      event.preventDefault();
+      if (uploadedImagesList.length === 0) {
+        showToast('Lütfen en az bir proje görseli seçin.');
+        return;
+      }
+
+      const title = document.getElementById('input-title').value.trim().toUpperCase();
+      const category = document.getElementById('input-category').value;
+      const year = document.getElementById('input-year').value.trim() || '2026';
+      const span = document.getElementById('input-span').value;
+      const subtitle = document.getElementById('input-subtitle').value.trim();
+      const palette = [
+        document.getElementById('input-color-1').value.toUpperCase(),
+        document.getElementById('input-color-2').value.toUpperCase(),
+        document.getElementById('input-color-3').value.toUpperCase()
+      ];
+
+      if (editingProjectId) {
+        const idx = projects.findIndex(p => p.id === editingProjectId);
+        if (idx !== -1) {
+          projects[idx] = {
+            ...projects[idx],
+            title,
+            category,
+            year,
+            span,
+            subtitle,
+            palette,
+            images: [...uploadedImagesList]
+          };
+        }
+        saveProjects();
+        closeAddModal();
+        renderGrid();
+        showToast(`"${title}" güncellendi.`);
+      } else {
+        const newProject = {
+          id: 'proj-' + Date.now(),
+          title,
+          category,
+          year,
+          span,
+          subtitle,
+          palette,
+          images: [...uploadedImagesList]
+        };
+
+        projects.unshift(newProject);
+        saveProjects();
+        closeAddModal();
+        currentFilter = 'Tümü';
+        updateActiveFilterUI();
+        renderGrid();
+        showToast(`"${title}" portfolyoya eklendi.`);
+      }
+    }
+
+    // Export / Import JSON for moving portfolio between devices or Termux server
+    function exportProjectsJson() {
+      if (projects.length === 0) {
+        showToast('Dışa aktarılacak proje bulunmuyor.');
+        return;
+      }
+      const dataStr = JSON.stringify(projects, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tisign-des-portfolyo-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Portfolyo yedek dosyası (.json) indirildi.');
+    }
+
+    function triggerJsonImport() {
+      document.getElementById('json-import-input').click();
+    }
+
+    function handleJsonImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported)) {
+            projects = imported;
+            saveProjects();
+            currentFilter = 'Tümü';
+            updateActiveFilterUI();
+            renderGrid();
+            showToast(`${imported.length} proje başarıyla içe aktarıldı.`);
+          } else {
+            showToast('Geçersiz JSON yedek dosyası.');
+          }
+        } catch (err) {
+          showToast('Dosya okunurken hata oluştu.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
